@@ -215,7 +215,7 @@ export function HeroSection() {
            <div className="relative h-full w-full overflow-hidden rounded-full bg-[#111111]">
 
           <Image
-           src="/images/profile.jpg"
+           src="/images/maheswarprofile.png"
            alt="Mula Maheswar Reddy — QA Automation Engineer and Full Stack Web Developer"
            fill
            priority
