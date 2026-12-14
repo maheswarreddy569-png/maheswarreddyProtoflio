@@ -70,11 +70,11 @@ export const PROFILE = {
   highlights: [
     {
       label: "Technical Interests",
-      value: "Full-Stack Web Engineering, QA Automation, E-Commerce & Database Systems",
+      value: "QA Manual & Automation, Full-Stack Web Development, E-Commerce & Database Systems",
     },
     {
       label: "Development Experience",
-      value: "Next.js, React, MERN Stack, Java/JDBC, REST APIs & Payment Integrations",
+      value: "Node.js, React, MERN Stack, Java/JDBC, REST APIs & Payment Integrations",
     },
     {
       label: "Testing Expertise",
@@ -386,10 +386,10 @@ export const CERTIFICATIONS: Certification[] = [
   },
   {
     id: "cloud-nptel",
-    title: "Cloud Computing",
-    issuer: "NPTEL",
-    date: "2023",
-    focus: "Cloud Architecture, Virtualization, Distributed Systems",
+    title: "Web Development Internship",
+    issuer: "codeTech solutions",
+    date: "2025",
+    focus: "Frontend, Backend, DataBases",
   },
   {
     id: "aws-brainovision",
