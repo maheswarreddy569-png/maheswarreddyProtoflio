@@ -24,11 +24,11 @@ const Hero3DScene = dynamic(
 
 const FLOATING_TECH = [
   { label: "Java", icon: Terminal, pos: "-top-4 left-4" },
-  { label: "React / Next.js", icon: Globe, pos: "top-8 -right-6" },
+  { label: "Full Stack Dev", icon: Globe, pos: "top-8 -right-6" },
   { label: "Selenium", icon: ShieldCheck, pos: "bottom-12 -left-8" },
-  { label: "PostgreSQL", icon: Database, pos: "-bottom-4 right-8" },
-  { label: "Node.js", icon: Cpu, pos: "top-1/2 -right-8" },
-  { label: "TypeScript", icon: Code2, pos: "top-1/3 -left-8" },
+  { label: "SQL", icon: Database, pos: "-bottom-4 right-8" },
+  { label: "QA Testing", icon: Cpu, pos: "top-1/2 -right-8" },
+  { label: "Testng / Maven", icon: Code2, pos: "top-1/3 -left-8" },
 ];
 
 export function HeroSection() {
