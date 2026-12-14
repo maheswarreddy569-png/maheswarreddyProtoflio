@@ -211,17 +211,20 @@ export function HeroSection() {
 
             {/* Profile Photo Frame with Animated Red Glowing Border */}
             <div className="relative h-64 w-64 sm:h-80 sm:w-80 rounded-full p-1.5 bg-gradient-to-tr from-[#E50914] via-white/30 to-[#E50914] animate-red-glow">
-              <div className="relative h-full w-full overflow-hidden rounded-full bg-[#111111]">
-                <Image
-                  src="/images/maheswarprofile.png"
-                  alt="Mula Maheswar Reddy — QA Automation Engineer and Full Stack Web Developer"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 256px, 320px"
-                  className="object-cover object-top"
-                />
-              </div>
-            </div>
+
+           <div className="relative h-full w-full overflow-hidden rounded-full bg-[#111111]">
+
+          <Image
+           src="/images/profile.jpg"
+           alt="Mula Maheswar Reddy — QA Automation Engineer and Full Stack Web Developer"
+           fill
+           priority
+           sizes="(max-width: 640px) 256px, 320px"
+           className="object-contain object-center p-2"
+           />
+
+          </div>
+          </div>
 
             {/* Floating Technology Icons */}
             {FLOATING_TECH.map((item, idx) => {
