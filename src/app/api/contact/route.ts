@@ -7,6 +7,20 @@ function sanitize(value: unknown, maxLen: number): string {
   return value.trim().slice(0, maxLen);
 }
 
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+
+    return entities[char];
+  });
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -44,18 +58,90 @@ export async function POST(request: Request) {
       );
     }
 
+    const apiKey = process.env.RESEND_API_KEY;
+    const toEmail = process.env.CONTACT_TO_EMAIL;
+    const fromEmail = process.env.EMAIL_FROM;
+
+    if (!apiKey || !toEmail || !fromEmail) {
+      console.error("Contact email configuration is missing.");
+
+      return NextResponse.json(
+        { error: "Email service is not configured. Please try again later." },
+        { status: 500 }
+      );
+    }
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeSubject = escapeHtml(subject);
+    const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
+
+    const resendResponse = await fetch(
+      "https://api.resend.com/emails",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: email,
+          subject: `Portfolio Enquiry: ${subject}`,
+          html: `
+            <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px;color:#222;">
+              <h2 style="color:#e50914;">New Portfolio Enquiry</h2>
+              <p>You have received a new message from your portfolio website.</p>
+              <hr style="border:0;border-top:1px solid #ddd;margin:20px 0;" />
+              <p><strong>Name:</strong> ${safeName}</p>
+              <p><strong>Email:</strong> ${safeEmail}</p>
+              <p><strong>Subject:</strong> ${safeSubject}</p>
+              <div style="background:#f5f5f5;padding:16px;border-radius:8px;">
+                <strong>Message:</strong>
+                <p style="line-height:1.6;">${safeMessage}</p>
+              </div>
+              <p style="color:#777;font-size:12px;margin-top:24px;">
+                Sent through your portfolio contact form.
+              </p>
+            </div>
+          `,
+          text: `New Portfolio Enquiry
+
+Name: ${name}
+Email: ${email}
+Subject: ${subject}
+
+Message:
+${message}`,
+        }),
+      }
+    );
+
+    const result = await resendResponse.json();
+
+    if (!resendResponse.ok) {
+      console.error("Resend email error:", result);
+
+      return NextResponse.json(
+        { error: "Unable to send your message. Please try again later." },
+        { status: 502 }
+      );
+    }
+
     return NextResponse.json(
       {
         ok: true,
-        message:
-          "Thank you for reaching out! Your message has been received by Mula Maheswar Reddy.",
+        message: "Thank you! Your message has been successfully sent.",
       },
       { status: 200 }
     );
-  } catch {
+  } catch (error) {
+    console.error("Contact API error:", error);
+
     return NextResponse.json(
-      { error: "Invalid request payload." },
-      { status: 400 }
+      { error: "Something went wrong. Please try again later." },
+      { status: 500 }
     );
   }
 }
